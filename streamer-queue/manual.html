@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streamer Queue by futao マニュアル</title>
+<style>:root{color-scheme:light;--fg:#1d2433;--muted:#5b6678;--line:#d9dee7;--accent:#0f766e;--bg:#fbfcfd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:"Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif;line-height:1.85;font-size:16px}
+header.site{border-bottom:1px solid var(--line);background:#fff}header.site div{max-width:820px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header.site a{color:var(--fg);text-decoration:none;font-weight:600}header.site nav a{font-weight:400;color:var(--muted);font-size:14px;margin-right:12px}
+main{max-width:820px;margin:auto;padding:24px 20px 60px}h1{font-size:26px;line-height:1.4;margin:16px 0 20px}h2{font-size:20px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}h3{font-size:17px;margin:28px 0 8px}
+a{color:var(--accent)}code{background:#eef1f5;border-radius:4px;padding:1px 5px;font-size:.92em}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f1f4f8}
+blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--line);color:var(--muted)}ul,ol{padding-left:1.6em}footer{max-width:820px;margin:auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}</style>
+<header class="site"><div><a href="../">Futao Studio</a><nav><a href="manual.html">マニュアル</a><a href="privacy-policy.html">プライバシーポリシー</a><a href="terms-of-use.html">利用規約</a></nav></div></header>
+<main>
+<h1>Streamer Queue by futao マニュアル</h1>
+<blockquote>
+<p>OBSの画面は OBS 33.0.1（日本語表示）、Twitchの画面名は Twitch公式ヘルプ（日本語版、2026-12-01に確認）によります。</p>
+</blockquote>
+<p>Streamer Queue by futao は、参加型配信の順番待ちを、OBSの中で管理するツールです。視聴者がチャンネルポイントの報酬を引き換えると待機列に並び、配信者がドラッグで参加枠へ動かします。参加中の人と待機列は、配信画面にも表示できます。</p>
+<ul>
+<li>対応：Windows版のOBS（OBS 33.0.1で確認）。Macなどほかの環境は確認していません。</li>
+<li>必要なもの：チャンネルポイントが使えるTwitchのチャンネル（アフィリエイト以上）</li>
+<li>提供者のサーバーはありません。情報の扱いは<a href="privacy-policy.html">プライバシーポリシー</a>を見てください。</li>
+</ul>
+<h2>1. 導入</h2>
+<h3>1-1. ファイルを置く</h3>
+<ol>
+<li>zipを右クリックして「すべて展開」します。</li>
+<li>展開してできた <code>StreamerQueue</code> フォルダーを、消したり動かしたりしない場所に置きます（デスクトップやドキュメントなど）。</li>
+<li>フォルダーの中の <code>README.html</code> をダブルクリックして開きます。</li>
+</ol>
+<p><img alt="README.html を開いた画面" src="images/readme.png"></p>
+<h3>1-2. 操作画面（ドック）をOBSに追加する</h3>
+<ol>
+<li><code>README.html</code> の「1. 操作画面（ドック）を追加する」の「コピー」を押します。</li>
+<li>OBSのメニュー「ドック」→「カスタムブラウザドック」を開きます。</li>
+<li>「ドック名」に <code>Streamer Queue</code>、「URL」にコピーしたURLを貼り付けて、「適用」を押します。</li>
+<li>「閉じる」を押して、カスタムブラウザドックの画面を閉じます。</li>
+<li>ドックが別の窓として出てくるので、OBSの好きな場所へドラッグしてはめ込みます。</li>
+</ol>
+<p>ドックを閉じてしまったときは、OBSのメニュー「ドック」→「Streamer Queue」で戻せます。</p>
+<p><img alt="カスタムブラウザドックの画面" src="images/obs-custom-dock.png"></p>
+<h3>1-3. 配信用表示を追加する</h3>
+<ol>
+<li><code>README.html</code> の「2. 配信用表示を追加する」の「コピー」を押します。</li>
+<li>OBSの「ソース」の ＋ を押します。「ソースを追加」の画面が開きます。</li>
+<li>左の一覧で「ブラウザ」を選び、「＋新しい ブラウザ を追加」を押します。</li>
+<li>「'ブラウザ' のプロパティ」の画面で、「ローカルファイル」のチェックは外したまま、「URL」にコピーしたURLを貼り付けます。</li>
+<li>「幅」を 440、「高さ」を 650 にして、「OK」を押します。</li>
+</ol>
+<p><img alt="ソースを追加の画面（手順3）" src="images/obs-add-source.png"></p>
+<p><img alt="ブラウザのプロパティの画面（手順4・5）" src="images/obs-browser-properties.png"></p>
+<p>ほかのシーンにも出したいときは、そのシーンの「ソースを追加」の画面で「ブラウザ」を選び、いま作ったソースを選んで「既存を追加」を押します。</p>
+<h3>1-4. Twitchにログインする</h3>
+<ol>
+<li>ドックの「Twitchにログイン」を押します。コードが表示されます。</li>
+<li>Twitchにログインしているブラウザで、表示されたリンク（twitch.tv/activate）を開き、コードを入力して許可します。</li>
+<li>ドックの右上が「接続OK」になれば完了です。</li>
+</ol>
+<p>本ツールがTwitchのパスワードを受け取ることはありません。</p>
+<p><img alt="コードが表示されたドック" src="images/login-code.png"></p>
+<h3>1-5. 参加用の報酬を作る</h3>
+<ol>
+<li>ドックの「設定」を開き、「チャンネルポイント連携」で報酬名とポイントを入れて「報酬を作る」を押します（最初は「参加希望」「300ポイント」）。</li>
+<li>作った直後は「停止中」で、視聴者には見えません。</li>
+</ol>
+<p>報酬は、本ツールが作ったものだけを扱います。Twitchの画面で作った報酬は使えません。</p>
+<h2>2. 使い方</h2>
+<p><img alt="使っているときのドック" src="images/dock-in-use.png"></p>
+<h3>受付を始める・止める</h3>
+<ul>
+<li>「受付中」を押すと、視聴者が報酬を引き換えられるようになります。</li>
+<li>「停止中」を押すと、報酬が視聴者から見えなくなります。</li>
+<li>配信を終えるときは「停止中」にしてください。受付中のままOBSを閉じると、その間の引き換えは、次にOBSを開いたときにまとめて待機列に入ります。</li>
+</ul>
+<h3>待機列</h3>
+<ul>
+<li>報酬を引き換えた視聴者が、引き換えた順に並びます。</li>
+<li>同じ人が、待機中や参加中にもう一度引き換えたときは、受け付けずにポイントを返します。</li>
+<li>「停止中」の間に届いた引き換えも、ポイントを返します。</li>
+<li>並び順は、ドラッグで入れ替えられます。</li>
+<li>「不在スキップ」で、その人を待機列から外します。ポイントは返りません。</li>
+</ul>
+<h3>参加枠</h3>
+<ul>
+<li>待機列の人を、参加枠へドラッグして入れます。</li>
+<li>入れると「チャットで案内しますか？」と出ます。「送信する」でチャットに案内を送ります。「送信しない」でも枠への移動はそのままです。</li>
+<li>参加枠の人は、待機列へドラッグで戻せます。</li>
+<li>「参加終了」で、その人を参加枠から外します。ポイントは返りません。</li>
+<li>「参加終了」した人も、もう一度引き換えれば待機列に並び直せます。</li>
+</ul>
+<h3>ゲーム数を数える</h3>
+<ul>
+<li>参加枠の下の「カウントアップ」を左クリックすると、参加中の全員のゲーム数を1増やします。</li>
+<li>右クリックすると1減らします（0より下にはなりません）。</li>
+<li>1人だけのゲーム数を変えることはできません。</li>
+<li>「交代までのゲーム数」に届いた人は、ドックと配信用表示で分かるようになります。</li>
+</ul>
+<h2>3. 設定</h2>
+<p>ドックの下の「設定」を右端の ＋ で開きます。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>チャット案内</td>
+<td>受付中に、一定時間ごと・一定件数以上のコメントがあったとき、チャットで参加方法を案内します（最初は15分・2件）。文面の <code>{reward}</code> は報酬名に置き換わります</td>
+</tr>
+<tr>
+<td>参加ルール</td>
+<td>参加枠の数（1〜4）、交代までのゲーム数、参加枠リセット</td>
+</tr>
+<tr>
+<td>チャンネルポイント連携</td>
+<td>報酬名・ポイントの変更、Twitchからログアウト</td>
+</tr>
+<tr>
+<td>表示</td>
+<td>配信用表示のデザイン、ドックの表示倍率</td>
+</tr>
+<tr>
+<td>この版について</td>
+<td>版番号。問い合わせのときに伝えてください</td>
+</tr>
+</tbody>
+</table>
+<p>「参加枠リセット」は、待機列・参加枠・ゲーム数・参加履歴を消します。配信の始めなどに使います。参加履歴は、ドックの一番下の「操作履歴」で見られる記録です。</p>
+<h2>4. 困ったとき</h2>
+<table>
+<thead>
+<tr>
+<th>起きていること</th>
+<th>試すこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ドックが真っ白・表示されない</td>
+<td><code>README.html</code> を開き直し、出てきたURLでドックを登録し直す。フォルダーを動かしたときもこの方法で直ります</td>
+</tr>
+<tr>
+<td>右上が「接続NG」のまま</td>
+<td>「Twitchにログイン」からログインし直す</td>
+</tr>
+<tr>
+<td>引き換えても待機列に入らない</td>
+<td>「受付中」になっているか、本ツールで作った報酬かを確かめる</td>
+</tr>
+<tr>
+<td>「保存していた報酬がTwitchに見つかりませんでした」と出る</td>
+<td>Twitchの画面で報酬を消したときに出ます。「設定」→「チャンネルポイント連携」で報酬を作り直す</td>
+</tr>
+<tr>
+<td>「もう一度ログインしてください」と出る</td>
+<td>「Twitchにログイン」からログインし直す。報酬や待機列は消えません</td>
+</tr>
+<tr>
+<td>配信用表示が出ない</td>
+<td>ブラウザソースのURLが <code>README.html</code> のものと同じか、幅・高さが 440・650 かを確かめる</td>
+</tr>
+</tbody>
+</table>
+<p>直らないときは、ドックの「設定」→「この版について」→「報告用の情報をコピー」を押し、問い合わせ（下記）のフォームの「報告用の情報」に貼り付けて、起きていることと一緒に送ってください。</p>
+<h2>5. 更新するとき</h2>
+<p>新しい版のzipを展開し、今の <code>StreamerQueue</code> フォルダーの中身を上書きします。フォルダーの場所が同じなら、OBSの登録はそのままで使えます。</p>
+<p>上書きしても、待機列・参加枠・Twitchのログインはそのまま残ります（OBS 33.0.1で確認）。</p>
+<h2>6. やめるとき</h2>
+<ol>
+<li>ドックの「停止中」を押します。</li>
+<li>「設定」→「チャンネルポイント連携」→「Twitchからログアウト」を押します。</li>
+<li>Twitchのクリエイターダッシュボードの「視聴者向け報酬」→「チャンネルポイント」→「報酬の管理」で、本ツールが作った報酬を削除します。</li>
+<li>Twitchの「設定」→「リンク」の「その他のリンク」で、本ツールの行の「リンク解除」を押します。一覧に無ければ、解除済みです。</li>
+<li>OBSの「ドック」→「カスタムブラウザドック」で本ツールのドックを削除し、配信用表示のブラウザソースも削除します。</li>
+<li><code>StreamerQueue</code> フォルダーを削除します。</li>
+</ol>
+<h2>7. 問い合わせ</h2>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfuTzV1AoCMm12KhHDqisrtAwEFoaeu20OTb-89CIgUz5F7Cg/viewform">Streamer Queue by futao 問い合わせフォーム</a></p>
+</main>
+<footer>© Futao Studio</footer>
+</html>
